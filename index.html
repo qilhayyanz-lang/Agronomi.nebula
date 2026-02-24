@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agronomy Culture</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:url('https://images.unsplash.com/photo-1501785888041-af3ef285b470') no-repeat center center fixed;
+background-size:cover;
+color:white;
+}
+
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:linear-gradient(to bottom, rgba(0,60,0,0.85), rgba(0,0,0,0.8));
+z-index:-1;
+}
+
+/* NAVBAR */
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:center;
+gap:40px;
+padding:18px;
+background:linear-gradient(to right, rgba(0,70,0,0.9), rgba(0,120,0,0.7));
+backdrop-filter:blur(12px);
+z-index:1000;
+box-shadow:0 5px 20px rgba(0,0,0,0.6);
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:500;
+cursor:pointer;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#90ee90;
+}
+
+/* SECTION */
+.section{
+display:none;
+padding:130px 20px;
+min-height:100vh;
+text-align:center;
+}
+
+.active{
+display:block;
+}
+
+/* CONTAINER */
+.container{
+max-width:1000px;
+margin:auto;
+background:rgba(255,255,255,0.07);
+padding:50px;
+border-radius:25px;
+backdrop-filter:blur(15px);
+box-shadow:0 15px 40px rgba(0,0,0,0.6);
+}
+
+/* HEADER */
+.hero-header{
+text-align:center;
+margin-bottom:40px;
+}
+
+.logo-group{
+display:flex;
+justify-content:center;
+gap:30px;
+margin-bottom:20px;
+flex-wrap:wrap;
+}
+
+.logo-circle{
+width:120px;
+height:120px;
+object-fit:cover;
+border-radius:50%;
+border:4px solid #90ee90;
+box-shadow:0 0 25px rgba(144,238,144,0.7);
+transition:0.4s;
+}
+
+.logo-circle:hover{
+transform:scale(1.08);
+box-shadow:0 0 40px rgba(144,238,144,1);
+}
+
+h1{
+font-size:42px;
+margin-bottom:8px;
+}
+
+.sub{
+font-size:18px;
+opacity:0.9;
+margin-bottom:20px;
+}
+
+h2{
+margin:25px 0 15px;
+color:#a4ffb0;
+}
+
+p{
+line-height:1.8;
+font-weight:300;
+}
+
+/* GALLERY */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+margin-top:20px;
+}
+
+.gallery img{
+width:100%;
+border-radius:20px;
+transition:0.4s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+/* BUTTON */
+.button{
+margin:10px;
+padding:10px 20px;
+border:none;
+border-radius:8px;
+background:#2e8b57;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+.button:hover{
+background:#3cb371;
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:20px;
+background:rgba(0,50,0,0.9);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+h1{font-size:28px;}
+.logo-circle{width:90px;height:90px;}
+nav{gap:15px;font-size:14px;}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<a onclick="showSection('beranda')">Beranda</a>
+<a onclick="showSection('kegiatan')">Kegiatan</a>
+<a onclick="showSection('angkatan')">Angkatan</a>
+<a onclick="showSection('alumni')">Alumni</a>
+<a onclick="showSection('galeri')">Galeri</a>
+</nav>
+
+<!-- BERANDA -->
+<div id="beranda" class="section active">
+<div class="container">
+
+<div class="hero-header">
+
+<div class="logo-group">
+<img src="ppnebula.jpg" class="logo-circle">
+<img src="logo-jurusan.png" class="logo-circle">
+</div>
+
+<h1>Agronomy Culture</h1>
+<p class="sub">SMK Negeri 1 Bulakamba</p>
+
+</div>
+
+<h2>Apa itu Agronomy Culture?</h2>
+<p>
+Agronomy Culture adalah wadah pengembangan ilmu pertanian modern
+yang mengintegrasikan praktik lapangan, inovasi teknologi,
+serta budaya kerja profesional di bidang agronomi.
+</p>
+
+<h2>Dokumentasi Kegiatan</h2>
+<div class="gallery">
+<img src="beranda1.jpg">
+<img src="beranda2.jpg">
+<img src="beranda3.jpg">
+</div>
+
+</div>
+</div>
+
+<!-- KEGIATAN -->
+<div id="kegiatan" class="section">
+<div class="container">
+<h1>Kegiatan Agronomy Culture</h1>
+<p>
+Ringkasan kegiatan meliputi praktik budidaya tanaman,
+pengolahan tanah, pembibitan, dan kegiatan agribisnis.
+</p>
+
+<div class="gallery">
+<img src="kegiatan1.jpg">
+<img src="kegiatan2.jpg">
+<img src="kegiatan3.jpg">
+</div>
+</div>
+</div>
+
+<!-- ANGKATAN -->
+<div id="angkatan" class="section">
+<div class="container">
+<h1>Angkatan</h1>
+
+<button class="button" onclick="showAngkatan('2025')">2025-2026</button>
+<button class="button" onclick="showAngkatan('2026')">2026-2027</button>
+
+<div id="angkatanDetail"></div>
+
+</div>
+</div>
+
+<!-- ALUMNI -->
+<div id="alumni" class="section">
+<div class="container">
+<h1>Alumni</h1>
+
+<button class="button" onclick="showAlumni('2025')">Lulusan 2025</button>
+
+<div id="alumniDetail"></div>
+
+</div>
+</div>
+
+<!-- GALERI -->
+<div id="galeri" class="section">
+<div class="container">
+<h1>Galeri Seluruh Kegiatan</h1>
+
+<div class="gallery">
+<img src="galeri1.jpg">
+<img src="galeri2.jpg">
+<img src="galeri3.jpg">
+<img src="galeri4.jpg">
+</div>
+
+</div>
+</div>
+
+<footer>
+© 2026 Agronomy Culture | SMK Negeri 1 Bulakamba
+</footer>
+
+<script>
+function showSection(id){
+document.querySelectorAll('.section').forEach(sec=>sec.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+
+function showAngkatan(tahun){
+document.getElementById("angkatanDetail").innerHTML=
+`
+<h2>Angkatan ${tahun}</h2>
+<p><b>Kelas A</b></p>
+<img src="angkatan${tahun}A.jpg" width="100%" style="border-radius:15px;margin:10px 0;">
+<p><b>Kelas B</b></p>
+<img src="angkatan${tahun}B.jpg" width="100%" style="border-radius:15px;margin:10px 0;">
+`;
+}
+
+function showAlumni(tahun){
+document.getElementById("alumniDetail").innerHTML=
+`
+<h2>Lulusan ${tahun}</h2>
+<img src="alumni${tahun}.jpg" width="100%" style="border-radius:15px;margin:10px 0;">
+<p>Keterangan: Melanjutkan pendidikan / Bekerja di ....</p>
+`;
+}
+</script>
+
+</body>
+</html>
